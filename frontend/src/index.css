@@ -1,0 +1,183 @@
+/* ── Design Tokens ─────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --color-bg:        #F5F7F5;
+  --color-surface:   #FFFFFF;
+  --color-surface-2: #EEF1EE;
+
+  /* Text */
+  --color-text:      #1A1F1C;
+  --color-text-dim:  #5C6660;
+  --color-text-muted:#9AA39D;
+
+  /* Accent — electric green */
+  --color-accent:       #4CAF72;
+  --color-accent-dim:   #3A8F5A;
+  --color-accent-hover: #5DC484;
+  --color-accent-subtle:#E8F5ED;
+
+  /* Semantic */
+  --color-danger:        #E53E3E;
+  --color-danger-subtle: #FEF2F2;
+  --color-success:       #38A169;
+  --color-success-subtle:#F0FDF4;
+  --color-warning:       #D97706;
+  --color-warning-subtle:#FFFBEB;
+
+  /* Borders */
+  --color-border:     rgba(0, 0, 0, 0.06);
+  --color-border-mid: rgba(0, 0, 0, 0.12);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.04);
+
+  /* Typography */
+  --font-head: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Spacing (8pt grid) */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-8:  32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: var(--font-body);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Skeleton animation ─────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-2) 25%,
+    #E8EDE8 50%,
+    var(--color-surface-2) 75%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 6px;
+}
+
+/* ── Button animations ──────────────────────────────────────── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.btn-refresh {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background-color: var(--color-surface-2);
+  color: var(--color-text-dim);
+  border: 1px solid var(--color-border-mid);
+  cursor: pointer;
+  font-family: var(--font-head);
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.15s;
+  user-select: none;
+}
+
+.btn-refresh:hover {
+  background-color: #DDE4DD;
+  border-color: rgba(0,0,0,0.18);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-refresh:active {
+  transform: scale(0.95);
+  background-color: #CED6CE;
+}
+
+.btn-refresh .refresh-icon {
+  transition: transform 0.4s ease;
+}
+
+.btn-refresh:active .refresh-icon {
+  transform: rotate(180deg);
+}
+
+.btn-refresh.spinning .refresh-icon {
+  animation: spin 0.6s linear;
+}
+
+/* ── Force clean button ─────────────────────────────────────── */
+.btn-force {
+  transition: background-color 0.2s, transform 0.1s, opacity 0.2s;
+  user-select: none;
+}
+
+.btn-force:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.btn-force:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-surface-2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #C8D0C8; }
