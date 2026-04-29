@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolarClean — Redirecting…</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #F5F7F5;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: #1A1F1C;
+      gap: 16px;
+    }
+    .logo {
+      width: 52px;
+      height: 52px;
+      background-color: #4CAF72;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo svg { width: 28px; height: 28px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; }
+    p {
+      font-size: 14px;
+      color: #9AA39D;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo">
+    <svg viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="3"/>
+      <line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/>
+      <line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+  </div>
+  <p>Detecting your device…</p>
+
+  <script>
+    const DESKTOP_URL = 'https://solarclean-desktop.onrender.com'
+    const MOBILE_URL  = 'https://solarclean-mobile.onrender.com'  
+
+    const isMobile = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent)
+      || window.innerWidth < 768
+
+    window.location.replace(isMobile ? MOBILE_URL : DESKTOP_URL)
+  </script>
+</body>
+</html>
